@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Best Place Here Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#games" aria-label="The Best Place Here Arcade home">
+      <span class="brand-mark">TB</span>
+      <span>
+        <strong>The Best Place Here</strong>
+        <small>Hero Arcade</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Arcade sections">
+      <a href="#games">Games</a>
+      <a href="#missions">Missions</a>
+      <a href="#prizes">Prizes</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="arcade-shell" aria-labelledby="arcade-title">
+      <div class="hero-console">
+        <div class="hero-copy">
+          <p class="eyebrow">Online arcade for heroes age 10+</p>
+          <h1 id="arcade-title">Spend tokens. Beat villains. Win tickets.</h1>
+          <p class="intro">
+            Buy coin packs, turn them into game tokens, and jump into quick superhero arcade challenges.
+            Every finished game adds points and prize tickets to your arcade tracker.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#games">Play Now</a>
+            <a class="ghost-action" href="#prizes">View Prize Wall</a>
+          </div>
+        </div>
+
+        <div class="cabinet" aria-label="Arcade preview">
+          <div class="cabinet-marquee">NEON HEROES</div>
+          <div class="cabinet-screen">
+            <div class="city-skyline" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="hero-avatar" aria-hidden="true">
+              <span class="cape"></span>
+              <span class="head"></span>
+              <span class="body"></span>
+              <span class="shield"></span>
+            </div>
+            <div class="villain-bolt" aria-hidden="true"></div>
+          </div>
+          <div class="cabinet-controls">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="wallet-panel" aria-label="Player wallet">
+        <div class="stat-card">
+          <span>Coins</span>
+          <strong id="coinCount">12</strong>
+        </div>
+        <div class="stat-card">
+          <span>Tokens</span>
+          <strong id="tokenCount">4</strong>
+        </div>
+        <div class="stat-card">
+          <span>Tickets</span>
+          <strong id="ticketCount">80</strong>
+        </div>
+        <div class="stat-card">
+          <span>Points</span>
+          <strong id="pointCount">0</strong>
+        </div>
+        <div class="coin-shop" aria-label="Buy coins">
+          <button data-coins="10">+10 Coins</button>
+          <button data-coins="25">+25 Coins</button>
+          <button data-coins="60">+60 Coins</button>
+        </div>
+        <button class="convert-button" id="convertCoins">Convert 3 coins into 1 token</button>
+      </aside>
+    </section>
+
+    <section class="section-band" id="games" aria-labelledby="games-title">
+      <div class="section-heading">
+        <p class="eyebrow">Game floor</p>
+        <h2 id="games-title">Arcade Cabinets</h2>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section class="tracker-grid" id="missions" aria-labelledby="missions-title">
+      <div>
+        <div class="section-heading">
+          <p class="eyebrow">Task tracker</p>
+          <h2 id="missions-title">Hero Mission Board</h2>
+        </div>
+        <div class="mission-list" id="missionList"></div>
+      </div>
+      <div class="leaderboard" aria-labelledby="leaderboard-title">
+        <h2 id="leaderboard-title">Arcade Scoreboard</h2>
+        <ol id="scoreboard"></ol>
+      </div>
+    </section>
+
+    <section class="section-band prize-band" id="prizes" aria-labelledby="prizes-title">
+      <div class="section-heading">
+        <p class="eyebrow">Ticket counter</p>
+        <h2 id="prizes-title">Prize Wall</h2>
+      </div>
+      <div class="prize-grid" id="prizeGrid"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="game-modal" id="gameModal" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow" id="modalType">Arcade challenge</p>
+        <h2 id="modalTitle">Game</h2>
+      </div>
+      <button class="icon-button" id="closeModal" aria-label="Close game">x</button>
+    </div>
+    <div class="modal-stats">
+      <span>Time <strong id="gameTime">20</strong></span>
+      <span>Hits <strong id="gameHits">0</strong></span>
+      <span>Reward <strong id="gameReward">0</strong></span>
+    </div>
+    <div class="playfield" id="playfield" aria-label="Click villain targets to score points">
+      <button class="target" id="target" aria-label="Villain target"></button>
+    </div>
+    <div class="modal-foot">
+      <p id="gameHint">Click the villain signal as many times as you can before time runs out.</p>
+      <button class="primary-action" id="startRound">Start Round</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
